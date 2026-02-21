@@ -1,3 +1,4 @@
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.UUID;
 
@@ -16,14 +17,12 @@ public class User {
         this.user_id = generate_user_id(); //Creates a random UUID to serve as the user account
 
         this.accounts_owned = new ArrayList<Account>(); //Initialize a list to hold accounts
-
-        System.out.println(this.user_id);
     }
-    
 
 
-    public void create_account() {
-        this.accounts_owned.add(new Account());
+
+    public void create_account(BigDecimal balance) {
+        this.accounts_owned.add(new Account(this, balance));
     }
         
 
