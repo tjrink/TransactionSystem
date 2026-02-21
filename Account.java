@@ -3,6 +3,10 @@ import java.util.ArrayList;
 import java.util.UUID;
 
 public class Account {
+    enum AccountType {
+        CHECKING,
+        SAVINGS
+    }
     
     String account_id; //A unique account id
     User account_owner; //The user who owns the account
@@ -26,11 +30,13 @@ public class Account {
 
     //Deposit money into an account
     public void deposit(BigDecimal amount) {
+        transaction_log.add(new Transaction("DEPOSIT", amount));
         this.account_balance = this.account_balance.add(amount);
     }
 
     //Withdraw money from an account
     public void withdraw(BigDecimal amount) {
+        transaction_log.add(new Transaction("WITHDRAWL", amount));
         this.account_balance = this.account_balance.subtract(amount);
     }
 
